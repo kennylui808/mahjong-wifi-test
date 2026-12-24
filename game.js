@@ -70,8 +70,9 @@ async function action(op,data={},kind=""){if(busy)return;busy=true;try{let v=awa
 $("start").onclick=()=>action("start");
 function wind(i,s){return tr(["east","south","west","north"][(i-s.dealer+4)%4]);}
 function seatName(i,s){let p=s.players[i];return p.bot?tr("bot")+" "+(i+1):(p.name||tr("open"));}
+function claimStatus(s){if(s.paused)return lang==="en"?"Paused: waiting for player to reconnect":"暫停：等待玩家重新連線";if(!s.options.length)return tr("claimWait");if(Number.isFinite(s.claimMs)&&s.claimMs>=0){let seconds=Math.ceil(s.claimMs/1000);return lang==="zh"?"上、碰、槓、食糊或過 · "+seconds+"秒":"Claim or Pass · "+seconds+"s";}return lang==="zh"?"輪到你上、碰、槓、食糊或過（等你選擇）":"Claim or Pass · take your time";}
 function render(s,force=false){
- if(current && s.round===current.round && s.seq<current.seq)return; current=s;$("rankings").hidden=false;$("exitGame").hidden=false;$("manage").classList.toggle("visible",s.me===0&&s.phase!=="lobby"&&s.players.some((p,i)=>i!==0&&p.occupied&&!p.bot));let k=s.seq+":"+lang+":"+s.phase;if(!force&&k===renderKey)return;renderKey=k;if($("rankDialog").open)renderRanks();
+ if(current && s.round===current.round && s.seq<current.seq)return; current=s;$("rankings").hidden=false;$("exitGame").hidden=false;$("manage").classList.toggle("visible",s.me===0&&s.phase!=="lobby"&&s.players.some((p,i)=>i!==0&&p.occupied&&!p.bot));let k=s.seq+":"+lang+":"+s.phase+":"+!!s.paused;if(!force&&k===renderKey){if(s.phase==="claim"&&s.options.length)$("status").textContent=s.saveError||claimStatus(s);return;}renderKey=k;if($("rankDialog").open)renderRanks();
  if(s.phase==="lobby"){
   show("waiting");$("invite").hidden=s.me!==0;$("start").hidden=s.me!==0;$("lobbyLevel").hidden=s.me!==0;
  let humans=s.players.filter(p=>p.occupied&&!p.bot).length;
@@ -92,7 +93,7 @@ function render(s,force=false){
  $("actions").replaceChildren();
  let status="";
  if(s.phase==="end"){status=s.reason==="forfeit"?(s.forfeiter+(lang==="en"?" left the ranked game.":" 提早離場。")):s.reason==="abandoned"?(lang==="en"?"Table closed":"牌枱已關閉"):s.winner===-1?tr("draw"):seatName(s.winner,s)+" "+tr("wins");if(me===0&&s.reason!=="abandoned"){button(tr("next"),()=>action("start"),"win");if(!s.ranked){let sel=el("select","");for(let lvl of ["easy","normal","hard"]){let o=el("option","",tr(lvl));o.value=lvl;sel.append(o);}sel.value=s.level;sel.setAttribute("aria-label",tr("difficulty"));sel.onchange=()=>saveLevel(sel.value);$("actions").append(sel);}}}
- else if(s.phase==="claim"){status=s.options.length?(lang==="zh"?"輪到你上、碰、槓、食糊或過（等你選擇）":"Claim or Pass · take your time"):tr("claimWait");}
+ else if(s.phase==="claim"){status=claimStatus(s);}
  else if(s.turn===me){status=tr("turn")+" · "+tr("guideHint");button(tr("discard"),()=>move("discard",selected), "discard",selected===-1);}
  else status=tr("wait")+" "+seatName(s.turn,s);if(s.paused)status=lang==="en"?"Paused: waiting for player to reconnect":"暫停：等待玩家重新連線";
  $("status").textContent=s.saveError||status;
