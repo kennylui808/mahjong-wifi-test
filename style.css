@@ -63,10 +63,8 @@ body[data-screen=game] header{height:39px;padding:4px 10px}body[data-screen=game
 #invite .peerInvite{grid-column:1/-1;text-align:center;width:100%}.peerInvite button{width:100%}
 #pairDialog{width:min(440px,94vw);max-height:92vh;overflow:auto;text-align:center}#pairDialog button{margin:4px;font-size:13px}#pairStatus{font-size:14px;line-height:1.45}#pairQR canvas{max-width:100%;height:auto;image-rendering:pixelated}#pairVideo{max-width:100%;max-height:220px;border-radius:10px}#pairPaste{width:100%;padding:8px;font-size:12px;background:#fff9ec;border:1px solid #b99f61;border-radius:8px;overflow:auto}#pairPart{font-size:13px}
 
-.tableBack{display:block;min-height:44px;min-width:124px;margin:6px auto;padding:8px 24px;font-size:16px;font-weight:700;color:#174530;background:#ffefd0;border:1px solid #b99b62;border-radius:9px}
-body[data-screen=game] .felt{height:calc(100dvh - 105px);min-height:290px}
-
-.tableBack{margin-bottom:max(6px,env(safe-area-inset-bottom,0px))}
-body[data-screen=game] .felt{height:calc(100dvh - 105px - env(safe-area-inset-bottom,0px))}
+.tools .tableBack{display:block;min-width:44px;min-height:44px;padding:3px 8px;margin:0;font-size:23px;font-weight:700;color:#174530;background:#ffefd0;border:1px solid #b99b62;border-radius:9px}
+body[data-screen=game] header{height:52px;padding:3px 9px}
+body[data-screen=game] .felt{height:calc(100dvh - 64px);min-height:290px}
 
 .shareCodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}.shareCodes a{display:flex;flex-direction:column;align-items:center;gap:9px;color:#174530;text-decoration:none;text-align:center;font-size:14px}.shareCodes img{width:min(37vw,168px);height:auto;image-rendering:pixelated;border:2px solid #d5b575;border-radius:7px;background:white}.shareCodes strong{white-space:normal}#shareDialog{max-width:95vw}#shareClose{min-height:44px;width:100%}
