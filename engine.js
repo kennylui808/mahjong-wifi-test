@@ -29,7 +29,7 @@
  function priority(m){return m.kind==="win"?3:m.kind==="pung"||m.kind==="kong"?2:m.kind==="chow"?1:0;}
  function player(){return {name:"",token:"",bot:false,wins:0,hand:[],flowers:[],melds:[],discards:[]};}
  class Game {
-  constructor(rand=Math.random){this.rand=rand;this.players=Array.from({length:4},player);this.wall=[];this.claims=new Map();this.decisions=new Map();this.turn=0;this.dealer=0;this.seq=0;this.claimSeq=0;this.discarder=-1;this.last=-1;this.winner=-1;this.round=0;this.phase="lobby";this.reason="";this.level="normal";}
+  constructor(rand=Math.random){this.rand=rand;this.players=Array.from({length:4},player);this.wall=[];this.claims=new Map();this.decisions=new Map();this.turn=0;this.dealer=0;this.seq=0;this.claimSeq=0;this.discarder=-1;this.last=-1;this.winner=-1;this.round=0;this.phase="lobby";this.reason="";this.level="normal";this.pacedSeq=-1;this.nextAiAt=0;}
   static deck(){let a=[];for(let i=0;i<34;i++)for(let j=0;j<4;j++)a.push(i);for(let i=34;i<42;i++)a.push(i);return a;}
   static win(tiles,exposed){let n=4-exposed;if(n<0||tiles.length!==n*3+2)return false;let c=Array(34).fill(0);for(let x of tiles){if(x<0||x>33||++c[x]>4)return false;}
    function meldable(n){let i=c.findIndex(x=>x>0);if(i<0)return n===0;if(n<=0)return false;if(c[i]>=3){c[i]-=3;let ok=meldable(n-1);c[i]+=3;if(ok)return true;}if(i<27&&i%9<=6&&c[i+1]&&c[i+2]){c[i]--;c[i+1]--;c[i+2]--;let ok=meldable(n-1);c[i]++;c[i+1]++;c[i+2]++;if(ok)return true;}return false;}
@@ -67,6 +67,7 @@
   }
   nextTurn(){this.turn=(this.discarder+1)%4;this.phase="discard";this.draw(this.turn,false);this.seq++;}
   finish(p,why){this.winner=p;this.players[p].wins++;this.phase="end";this.reason=why;this.seq++;}
+  pacedTick(nowMs){if(this.seq!==this.pacedSeq){this.pacedSeq=this.seq;this.nextAiAt=nowMs+1500;return;}if(nowMs<this.nextAiAt)return;this.tick();if(this.seq!==this.pacedSeq){this.pacedSeq=this.seq;this.nextAiAt=nowMs+1500;}}
   tick(){if(this.phase==="claim"){for(let d=1;d<4;d++){let p=(this.discarder+d)%4;if(!this.players[p].bot||!this.claims.has(p)||this.decisions.has(p))continue;let o=this.options(p),best=o.slice().sort((a,b)=>priority(b)-priority(a))[0];if(this.level==="easy"&&best.kind!=="win")best=o[Math.floor(this.rand()*o.length)];else if(this.level==="hard"&&priority(best)>0&&best.kind!=="win"){let h=this.players[p].hand.slice(),baseline=Bot.shanten(h,this.players[p].melds.length);if(best.kind==="chow"){for(let t=best.tile;t<best.tile+3;t++)if(t!==this.last)h.splice(h.indexOf(t),1);}else for(let i=0;i<(best.kind==="kong"?3:2);i++)h.splice(h.indexOf(this.last),1);if(Bot.shanten(h,this.players[p].melds.length+1)>baseline)best={kind:"pass",tile:-1};}this.act(p,best.kind,best.tile,this.claimSeq);return;}}
    else if(this.phase==="discard"&&this.players[this.turn].bot){let p=this.turn,o=this.options(p);if(o.length){this.act(p,o[0].kind,o[0].tile,this.seq);return;}let seen=Array(34).fill(0);for(let x of this.players[p].hand)seen[x]++;for(let v of this.players){for(let x of v.discards)seen[x]++;for(let m of v.melds)for(let x of m)seen[x]++;}let t=Bot.choose(this.players[p].hand,this.players[p].melds.length,seen,this.level,this.rand);if(t>=0)this.act(p,"discard",t,this.seq);}}
   totalTiles(){return this.wall.length+this.players.reduce((n,p)=>n+p.hand.length+p.flowers.length+p.discards.length+p.melds.reduce((s,m)=>s+m.length,0),0);}

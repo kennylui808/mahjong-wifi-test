@@ -49,7 +49,7 @@
    }else throw Error("Unknown action");
    return this.state(i);
   }
-  tick(){if(!this.paused())this.game.tick();this.recordIfFinished();}
+  tick(){if(!this.paused())this.game.pacedTick(performance.now());this.recordIfFinished();}
  }
  window.LocalHost=LocalHost;window.LocalScores=LocalScores;
 })();
