@@ -40,6 +40,7 @@
    let i=g.seat(p.token);if(i<0||host&&i!==0||!host&&(i===0||this.seatPeers.get(i)!==peer))throw Error("Seat not found. Join the table again.");
    if(op==="state")return this.state(i);
    if(op==="start"){this.recordIfFinished();if(this.saveError)throw Error(this.saveError);if(!g.start(i))throw Error("Only host starts");this.participants=g.players.filter(v=>!v.bot&&v.token).map(v=>v.name);this.rankedRound=this.participants.length===4;this.forfeiter="";}
+   else if(op==="botLevel"){if(!g.setBotLevel(i,Number(p.seat),String(p.level||"")))throw Error("Host selects AI seat level between rounds");}
    else if(op==="level"){if(!g.setLevel(i,p.level))throw Error("Host selects AI level between rounds");}
    else if(op==="bot"){if(!g.setBot(i,Number(p.seat),p.enabled==="1"))throw Error("Cannot change this seat");}
    else if(op==="replace"){if(!g.replace(i,Number(p.seat)))throw Error("Cannot replace this seat");if(!["lobby","end"].includes(g.phase))this.rankedRound=false;}

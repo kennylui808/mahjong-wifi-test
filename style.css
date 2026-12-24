@@ -68,3 +68,9 @@ body[data-screen=game] header{height:52px;padding:3px 9px}
 body[data-screen=game] .felt{height:calc(100dvh - 64px);min-height:290px}
 
 .shareCodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}.shareCodes a{display:flex;flex-direction:column;align-items:center;gap:9px;color:#174530;text-decoration:none;text-align:center;font-size:14px}.shareCodes img{width:min(37vw,168px);height:auto;image-rendering:pixelated;border:2px solid #d5b575;border-radius:7px;background:white}.shareCodes strong{white-space:normal}#shareDialog{max-width:95vw}#shareClose{min-height:44px;width:100%}
+
+.playerIdentity{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;max-width:100%;flex-shrink:0}.top .playerIdentity{max-width:38%}.aiLevelPill{display:inline-block;max-width:100%;padding:3px 5px;border:1px solid #c1964c;border-radius:5px;background:#ffe5a0;color:#174530;font-size:11px;font-weight:800;line-height:1.12;text-align:center;white-space:normal}.seat .aiLevelPill{align-self:center;color:#174530;font-size:13px;padding:4px 9px}.left .aiLevelPill,.right .aiLevelPill{padding:3px 4px}
+
+.botLevelSelect{width:100%;min-width:0;border:1px solid #b99b62;border-radius:6px;padding:7px 4px;background:#fff8e8;color:#174530;font-weight:700;font-size:13px}.seat .aiLevelPill{font-size:13px}#roundLabel{white-space:normal;max-width:100%;text-align:center;padding:3px 6px}#roundLabel .roundInfo{display:block;font-size:11px}.turnIndicator{display:block;margin-top:3px;padding:3px 5px;border-radius:4px;background:#ffe5a0;color:#174530;font-size:13px;font-weight:800;line-height:1.1}.name.active,#selfMeta.activeSeat{outline:2px solid #ffdb65;outline-offset:1px;background:#ffdfa0;color:#143c2b;box-shadow:0 0 9px #f6d37788;border-radius:4px}
+
+.top .playerIdentity{max-width:100%;flex-direction:row;justify-content:center;gap:5px}.top .playerIdentity .name{min-width:0}.top .aiLevelPill{flex-shrink:0}
