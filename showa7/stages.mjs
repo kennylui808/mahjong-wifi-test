@@ -20,4 +20,35 @@ const rows=[
 ['Mt. Aso','阿蘇山','Wolf Chief','狼長官','delza','mountain','#40274d','#e58967','#6e453b'],
 ['Tokyo Final Showdown','東京最終決戰','General Shadow','影子將軍','delza','city','#181733','#d77365','#663e57']
 ];
-export const STAGES=rows.map((r,i)=>({id:i+1,en:r[0],zh:r[1],boss:r[2],bossZh:r[3],group:r[4],theme:r[5],sky:r[6],horizon:r[7],brick:r[8],bossSprite:'boss'+(i+1)+'.png'}))
+// Original-series creature identities from the Toei official character guide.
+// Art is newly drawn for this fan game, not downloaded from the guides.
+// Late BLACK/RX appearances are intentional crossover cameos, not canon alliances.
+const monsters=[
+['scorpion','Scorpion Man','Kamen Rider / Shocker',742,'medium'],
+['sarracenian','Sarracenian','Kamen Rider / Shocker',743,'light'],
+['hitodenger','Hitodenger','Kamen Rider / Shocker',754,'heavy'],
+['tvfly','TV Fly','Kamen Rider V3 / Destron',1271,'light'],
+['sawlizard','Saw Lizard','Kamen Rider V3 / Destron',1276,'medium'],
+['drillmole','Drill Mole','Kamen Rider V3 / Destron',1280,'heavy'],
+['neptune','Neptune','Kamen Rider X / GOD',1606,'heavy'],
+['panick','Panick','Kamen Rider X / GOD',1607,'light'],
+['icarus','Birdman Icarus','Kamen Rider X / GOD',1612,'light'],
+['crocodile','Crocodile Beastman','Kamen Rider Amazon / Gedon',1203,'heavy'],
+['crab','Crab Beastman','Kamen Rider Amazon / Gedon',1204,'medium'],
+['mushroom','Mushroom Beastman','Kamen Rider Amazon / Garanda',1215,'light'],
+['mechagorilla','Mecha Gorilla','Kamen Rider Stronger / Black Satan',1659,'heavy'],
+['stagbeetle','Stag Beetle Kikaijin','Kamen Rider Stronger / Black Satan',1660,'medium'],
+['gorgom-bat','Gorgom Bat Monster','Kamen Rider BLACK / Gorgom',1462,'light'],
+['mammoth','Mammoth Monster','Kamen Rider BLACK / Gorgom',1476,'heavy'],
+['gainagamos','Gaina Gamos','Kamen Rider BLACK RX / Crisis',1545,'light'],
+['gungadin','Gungadin','Kamen Rider BLACK RX / Crisis',1530,'heavy']
+];
+export const MONSTERS=monsters.map(([id,name,series,n,tier])=>({id,name,series,tier,sprite:'monster-'+id+'.png',source:'https://www.kamen-rider-official.com/zukan/phantoms/'+n}));
+// One named stronger creature carries across each two-stage block.
+// All other catalog entries remain available for a future expansion.
+const activeMonsters=['scorpion','sarracenian','tvfly','drillmole','neptune','crocodile','mushroom','mechagorilla','stagbeetle','gungadin'];
+export const STAGES=rows.map((r,i)=>{
+const soldier='soldier-'+(r[4]==='delza'?'black':r[4])+'.png';
+const regularSprites=['monster-'+activeMonsters[Math.floor(i/2)]+'.png',soldier];
+return {id:i+1,en:r[0],zh:r[1],boss:r[2],bossZh:r[3],group:r[4],theme:r[5],sky:r[6],horizon:r[7],brick:r[8],bossSprite:'boss'+(i+1)+'.png',regularSprites};
+})
